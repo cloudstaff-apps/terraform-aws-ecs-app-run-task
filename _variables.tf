@@ -49,7 +49,7 @@ variable "task_role_name" {
 
 variable "started_by_roles" {
   default     = []
-  description = "Names of existing task roles allowed to start runs (ecs:RunTask on this family in this cluster), describe or stop them, and pass this task's roles"
+  description = "Names of existing task roles allowed to start runs (ecs:RunTask on this family in this cluster) and pass this task's roles"
 }
 
 variable "cloudwatch_logs_retention" {

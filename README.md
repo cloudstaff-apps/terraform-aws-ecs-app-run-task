@@ -12,8 +12,9 @@ The following resources are created:
    its starter passes allow.
  - CloudWatch log group `/ecs/<cluster_name>/<name>`.
  - Security group `<cluster_name>-<name>`: outbound only.
- - On each role in `started_by_roles`, an inline policy `run-<name>`: `ecs:RunTask` on this family in this cluster,
-   `ecs:DescribeTasks` and `ecs:StopTask` on the cluster's tasks, and `iam:PassRole` for the two roles above.
+ - On each role in `started_by_roles`, an inline policy `run-<name>`: `ecs:RunTask` on this family in this cluster and
+   `iam:PassRole` for the two roles above. Nothing else: a run ends itself, so the starter needs no DescribeTasks or
+   StopTask (which can't be limited to this family's tasks).
 
 The starting app calls RunTask with the family, launch type FARGATE, the cluster's private subnets and the
 `security_group_id` output, and adds per-run environment as container overrides.
