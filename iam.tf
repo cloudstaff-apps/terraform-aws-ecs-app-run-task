@@ -27,7 +27,7 @@ locals {
   arn_prefix = "arn:aws:ecs:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}"
 }
 
-# What each starting app's task role needs to run, watch and stop this task.
+# What each starting app's task role needs to start this task: nothing to describe or stop other tasks in the cluster.
 resource "aws_iam_role_policy" "start" {
   for_each = toset(var.started_by_roles)
   name     = "run-${var.name}"
@@ -41,11 +41,6 @@ resource "aws_iam_role_policy" "start" {
         Action    = ["ecs:RunTask"]
         Resource  = ["${local.arn_prefix}:task-definition/${aws_ecs_task_definition.default.family}:*"]
         Condition = { ArnEquals = { "ecs:cluster" = "${local.arn_prefix}:cluster/${var.cluster_name}" } }
-      },
-      {
-        Effect   = "Allow"
-        Action   = ["ecs:DescribeTasks", "ecs:StopTask"]
-        Resource = ["${local.arn_prefix}:task/${var.cluster_name}/*"]
       },
       {
         Effect   = "Allow"
